@@ -1,5 +1,5 @@
 # PC Game Deals, Free Giveaways & Wishlist Alert Tracker
-
+นายตรียุทธ วรรณพิรุณ มาเยือน
 Deal Alert! เป็นแพลตฟอร์มสำหรับรวบรวมและติดตามข้อมูลโปรโมชั่นเกม PC จากร้านค้าออนไลน์มากกว่า 20 แห่ง เพื่อช่วยให้ผู้ใช้งานสามารถค้นหาเกมที่กำลังลดราคา ตรวจสอบเกมที่เปิดให้ดาวน์โหลดฟรี และติดตามการเปลี่ยนแปลงของราคาเกมได้ภายในระบบเดียว
 
 ระบบมีความสามารถในการแปลงราคาจากสกุลเงินต่างประเทศเป็นเงินบาทโดยอัตโนมัติ พร้อมทั้งแสดงประวัติการเปลี่ยนแปลงของราคาเกมในรูปแบบกราฟ เพื่อช่วยให้ผู้ใช้งานวิเคราะห์แนวโน้มราคาและตัดสินใจซื้อเกมได้อย่างเหมาะสม นอกจากนี้ ผู้ใช้งานยังสามารถเพิ่มเกมที่สนใจลงใน Wishlist และกำหนดราคาเป้าหมาย เพื่อให้ระบบแจ้งเตือนเมื่อเกมมีราคาลดลงถึงระดับที่ต้องการ
@@ -10,33 +10,8 @@ Deal Alert! เป็นแพลตฟอร์มสำหรับรวบ�
 
 ---
 
-## โครงสร้างโฟลเดอร์โปรเจค (`D:\5001 project`)
+<img width="1536" height="1024" alt="Image" src="https://github.com/user-attachments/assets/a9a105f8-140c-46ec-98ea-31d585eb4bd4" />
 
-```text
-D:\5001 project\
-├── docs\
-│   ├── PROJECT_PLAN.md          # แผนแม่บท สถาปัตยกรรม SQL+NoSQL แบ่งงานกลุ่ม และแผนรายวัน
-│   ├── DAY1_SETUP_GUIDE.md      # คู่มือตั้งค่า MongoDB Atlas, Snowflake และ Make.com
-│   └── MAKE_BLUEPRINT_GUIDE.md  # คู่มือต่อบล็อก Make.com ทั้ง 3 Scenarios (วันที่ 30 พ.ย. - 1 ธ.ค.)
-├── sql\
-│   └── schema.sql               # DDL สร้างฐานข้อมูล GAME_DEALS_DB และ 5 ตารางใน Snowflake
-├── scripts\
-│   ├── test_apis.py             # ทดสอบ Public APIs ทั้ง 4 ตัว (CheapShark, GamerPower, Frankfurter)
-│   ├── test_mongodb.py          # ทดสอบเชื่อมต่อ/เขียน/อ่าน MongoDB Atlas (NoSQL)
-│   └── test_sql.py              # ทดสอบเชื่อมต่อ/สร้างตาราง Snowflake (SQL)
-├── utils\
-│   ├── __init__.py
-│   ├── db.py                    # ตัวจัดการเชื่อมต่อ MongoDB Atlas (NoSQL)
-│   ├── db_sql.py                # ตัวจัดการเชื่อมต่อ Snowflake (SQL) + JOIN queries
-│   ├── stores.py                # แปลง store_id ของ CheapShark เป็นชื่อร้านค้า
-│   └── make_webhook.py          # ส่งคำสั่ง Webhook ไปยัง Make.com
-├── pages\                       # หน้าย่อย Streamlit (พัฒนาต่อวันที่ 2-3 ธ.ค.)
-├── app.py                       # หน้าหลัก Streamlit (System Health Check SQL+NoSQL & Live API Preview)
-├── requirements.txt             # รายการไลบรารี Python
-├── .env.example                 # ตัวอย่างตัวแปรสภาพแวดล้อม
-├── .env                         # ตัวแปรสภาพแวดล้อมจริง (ไม่ถูกอัปโหลดขึ้น Git)
-└── .gitignore
-```
 
 ---
 
