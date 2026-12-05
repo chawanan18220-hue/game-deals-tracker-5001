@@ -54,7 +54,7 @@ Deal Alert! มีความสามารถในการแปลงร�
 | **Frankfurter** | `https://api.frankfurter.app/latest?from=USD&to=THB` | Snowflake (`FX_RATES`) |
 
 ---
-## 3. การออกแบบฐานข้อมูล SQL (Snowflake: `GAME_DEALS_DB.PUBLIC` — 5 ตาราง)
+## การออกแบบฐานข้อมูล SQL (Snowflake: `GAME_DEALS_DB.PUBLIC` — 5 ตาราง)
 
 โค้ดสร้างตารางทั้งหมดอยู่ใน [sql/schema.sql](../sql/schema.sql)
 
@@ -103,12 +103,7 @@ erDiagram
 ```
 
 ---
-### 1. การเชื่อมต่อ API ของเเต่ละข้อมูล 
-CheapShark API-สำหรับดึงข้อมูลราคาและโปรโมชันส่วนลดเกม PC จากหลายร้านค้า เช่น Steam, GreenManGaming และ Fanatical
-
-GamerPower API-ใช้งานได้ฟรีสำหรับดึงข้อมูลเกมแจกฟรี
-
-Frankfurter API-เป็นบริการ API อัตราแลกเปลี่ยนฟรีที่เปิดให้ใช้งาน
+## การออกแบบฐานข้อมูล NoSQL (MongoDB Atlas: `game_deals_db` — 3 Collections)
 
 ### 2. ทดสอบเชื่อมต่อ NoSQL (MongoDB Atlas)
 เป็นฐานข้อมูลหลักฝั่ง NoSQL ของระบบ ทำงานคู่กับ Snowflake (SQL) และข้อมูลจาก Public APIs (เช่น ข้อมูลร้านค้าเกมที่เห็นในตารางก่อนหน้านี้) เพื่อรองรับข้อมูลที่โครงสร้างไม่คงที่หรือมาจากหลายแหล่ง
