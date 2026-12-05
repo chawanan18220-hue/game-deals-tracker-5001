@@ -37,9 +37,72 @@ Deal Alert! มีความสามารถในการแปลงร�
 <img width="1567" height="777" alt="image" src="https://github.com/user-attachments/assets/cb5a0bf7-bb98-49ed-8efa-354aa5785d08" />
 
 ---
-## System Design
+### เหตุผลในการใช้ทั้ง SQL (Snowflake) และ NoSQL (MongoDB) ร่วมกัน
 
+| ฐานข้อมูล | เก็บข้อมูลส่วนไหน | เหตุผลทางสถาปัตยกรรม |
+| :--- | :--- | :--- |
+| **SQL (Snowflake)** | `USERS`, `STORES`, `WISHLIST_ALERTS`, `ALERT_HISTORY`, `FX_RATES` | ข้อมูลผู้ใช้ เงื่อนไขแจ้งเตือน และประวัติการส่งมีโครงสร้างตายตัว ต้องใช้ Primary Key / Foreign Key รักษาความสัมพันธ์ (`JOIN`, `MERGE`, `GROUP BY`) และรองรับการวิเคราะห์เชิงตาราง (Data Warehouse) |
+| **NoSQL (MongoDB Atlas)** | `deals`, `giveaways`, `automation_logs` | ข้อมูลจากหลายเว็บภายนอกมีโครงสร้างฟิลด์ไม่เท่ากัน (เช่น `deals` มี `steamRatingText`/`metacriticScore` ส่วน `giveaways` มี `worth_usd`/`platforms`) และ `deals` ต้องเก็บ `price_history[]` แบบ Nested Array เพื่อวิเคราะห์ราคาย้อนหลังโดยไม่ต้อง Join หลายตาราง |
 
+---
+## แหล่งข้อมูลสาธารณะจากหลายเว็บ (Public APIs — ฟรี 100% ไม่ต้องใช้ API Key)
+| แหล่งข้อมูล | Endpoint URL | ปลายทางในฐานข้อมูล |
+| :--- | :--- | :--- |
+| **CheapShark (Deals)** | `https://www.cheapshark.com/api/1.0/deals?pageSize=25&sortBy=Deal%20Rating&onSale=1` | MongoDB (`deals`) |
+| **CheapShark (Stores)** | `https://www.cheapshark.com/api/1.0/stores` | Snowflake (`STORES`) |
+| **GamerPower** | `https://www.gamerpower.com/api/giveaways?platform=pc&type=game` | MongoDB (`giveaways`) |
+| **Frankfurter** | `https://api.frankfurter.app/latest?from=USD&to=THB` | Snowflake (`FX_RATES`) |
+
+---
+## 3. การออกแบบฐานข้อมูล SQL (Snowflake: `GAME_DEALS_DB.PUBLIC` — 5 ตาราง)
+
+โค้ดสร้างตารางทั้งหมดอยู่ใน [sql/schema.sql](../sql/schema.sql)
+
+```mermaid
+erDiagram
+    USERS ||--o{ WISHLIST_ALERTS : "creates"
+    WISHLIST_ALERTS ||--o{ ALERT_HISTORY : "triggers"
+    STORES ||--o{ ALERT_HISTORY : "matched_at"
+
+    USERS {
+        int USER_ID PK
+        varchar USERNAME UK
+        varchar EMAIL UK
+        timestamp_ntz CREATED_AT
+    }
+    STORES {
+        varchar STORE_ID PK
+        varchar STORE_NAME
+        boolean IS_ACTIVE
+        timestamp_ntz UPDATED_AT
+    }
+    WISHLIST_ALERTS {
+        int ALERT_ID PK
+        int USER_ID FK
+        varchar GAME_KEYWORD
+        number TARGET_PRICE_USD
+        boolean ACTIVE
+        number LAST_MATCHED_PRICE_USD
+        timestamp_ntz LAST_NOTIFIED_AT
+        timestamp_ntz CREATED_AT
+    }
+    ALERT_HISTORY {
+        int LOG_ID PK
+        int ALERT_ID FK
+        varchar MATCHED_TITLE
+        varchar STORE_ID FK
+        number MATCHED_PRICE_USD
+        varchar DEAL_URL
+        timestamp_ntz SENT_AT
+    }
+    FX_RATES {
+        date RATE_DATE PK
+        number USD_TO_THB
+        timestamp_ntz UPDATED_AT
+    }
+```
+
+---
 ### 1. การเชื่อมต่อ API ของเเต่ละข้อมูล 
 CheapShark API-สำหรับดึงข้อมูลราคาและโปรโมชันส่วนลดเกม PC จากหลายร้านค้า เช่น Steam, GreenManGaming และ Fanatical
 
