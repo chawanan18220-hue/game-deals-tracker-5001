@@ -11,11 +11,28 @@ Deal Alert! มีความสามารถในการแปลงร�
 
 ---
 
+
 <img width="1536" height="1024" alt="Image (2)" src="https://github.com/user-attachments/assets/a2afd677-0bf9-4cb0-9801-911124a204ba" />
 
 ---
+# DEAL Shock!!! เกมดีที่ลดราคามากมาย 
+
 <img width="1907" height="902" alt="image" src="https://github.com/user-attachments/assets/fc3e45ed-d834-4d70-a209-057ccc244e1a" />
 
+---
+# สนุกกับเกมดี ที่แจกให้ทุกคนได้เล่นฟรีๆ  
+
+<img width="1572" height="867" alt="image" src="https://github.com/user-attachments/assets/4d5897de-8a5d-40e2-ba80-245ffc18c83d" />
+
+---
+# ระบบวิเคราะห์ราคาที่ เพื่อช่วยให้ผู้ใช้งานวิเคราะห์แนวโน้มราคาและตัดสินใจซื้อเกมได้เอง
+<img width="1577" height="847" alt="image" src="https://github.com/user-attachments/assets/69ceaa40-5abe-4d1c-99a5-30c26a866cd3" />
+
+---
+# ระบบตั้งราคาเพื่อไม่ให้พลาดราคาที่เราพอใจที่สุด
+<img width="1567" height="777" alt="image" src="https://github.com/user-attachments/assets/cb5a0bf7-bb98-49ed-8efa-354aa5785d08" />
+
+---
 ## เริ่มต้นใช้งานอย่างรวดเร็ว (Windows PowerShell)
 
 > **หมายเหตุ:** เนื่องจากชื่อโฟลเดอร์มีช่องว่าง (`5001 project`) กรุณาใส่เครื่องหมายคำพูดครอบ Path ทุกครั้ง
