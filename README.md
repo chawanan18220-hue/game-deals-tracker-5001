@@ -37,11 +37,10 @@ Deal Alert! มีความสามารถในการแปลงร�
 <img width="1567" height="777" alt="image" src="https://github.com/user-attachments/assets/cb5a0bf7-bb98-49ed-8efa-354aa5785d08" />
 
 ---
-## เริ่มต้นใช้งานอย่างรวดเร็ว (Windows PowerShell)
+## System Design
 
-> **หมายเหตุ:** เนื่องจากชื่อโฟลเดอร์มีช่องว่าง (`5001 project`) กรุณาใส่เครื่องหมายคำพูดครอบ Path ทุกครั้ง
 
-### 1. ทดสอบ Public APIs ทั้ง 4 แหล่ง
+### 1. การเชื่อมต่อ API ของเเต่ละข้อมูล 
 ```powershell
 & "D:\5001 project\.venv\Scripts\python.exe" "D:\5001 project\scripts\test_apis.py"
 ```
