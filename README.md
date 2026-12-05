@@ -41,9 +41,9 @@ Deal Alert! มีความสามารถในการแปลงร�
 
 
 ### 1. การเชื่อมต่อ API ของเเต่ละข้อมูล 
-```powershell
-& "D:\5001 project\.venv\Scripts\python.exe" "D:\5001 project\scripts\test_apis.py"
-```
+CheapShark API-สำหรับดึงข้อมูลราคาและโปรโมชันส่วนลดเกม PC จากหลายร้านค้า เช่น Steam, GreenManGaming และ Fanatical
+GamerPower API-ใช้งานได้ฟรีสำหรับดึงข้อมูลเกมแจกฟรี
+Frankfurter API-เป็นบริการ API อัตราแลกเปลี่ยนฟรีที่เปิดให้ใช้งาน
 
 ### 2. ทดสอบเชื่อมต่อ NoSQL (MongoDB Atlas)
 ```powershell
