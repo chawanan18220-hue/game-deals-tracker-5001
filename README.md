@@ -51,9 +51,12 @@ Frankfurter API-เป็นบริการ API อัตราแลกเ�
 เป็นฐานข้อมูลหลักฝั่ง NoSQL ของระบบ ทำงานคู่กับ Snowflake (SQL) และข้อมูลจาก Public APIs (เช่น ข้อมูลร้านค้าเกมที่เห็นในตารางก่อนหน้านี้) เพื่อรองรับข้อมูลที่โครงสร้างไม่คงที่หรือมาจากหลายแหล่ง
 
 ### 3. ทดสอบเชื่อมต่อและสร้าง 5 ตาราง SQL (Snowflake)
-```powershell
-& "D:\5001 project\.venv\Scripts\python.exe" "D:\5001 project\scripts\test_sql.py" --init
-```
+เป็นการสร้างสคริปต์ SQL สำหรับสร้างโครงสร้างฐานข้อมูล (Database Schema) บน Snowflake โดยส่วนนี้คือฝั่ง Structured Data (SQL) ที่ทำหน้าที่เก็บข้อมูลหลักที่มีความสัมพันธ์กันชัดเจน (Relational Database) เพื่อใช้ร่วมกับฝั่ง MongoDB (NoSQL) และหน้าเว็บ Streamlit โดยแบ่งการทำงานออกเป็น 3 ส่วนหลักได้เเก่
+1. การตั้งค่าฐานข้อมูลเริ่มต้น
+สร้าง Database ชื่อ GAME_DEALS_DB และ Schema ชื่อ PUBLIC (หากยังไม่มี) แล้วเลือกใช้งานเป็นพื้นที่หลักในการเก็บตารางทั้งหมด
+2. โครงสร้างตารางทั้ง 5 ตาราง (Data Model)แต่ละตารางถูกออกแบบให้เชื่อมโยงกันด้วย Primary Key (PK) และ Foreign Key (FK)
+3. การใส่ข้อมูลตั้งต้น (Data Seeding)
+คำสั่ง MERGE INTO STORES ด้านล่างสุด เป็นการนำเข้ารายชื่อร้านค้าเกมยอดนิยม 9 ร้านค้าตามรหัสอ้างอิงของ CheapShark API (เช่น Steam, GOG, Epic Games Store, Humble Store) เข้าไปในตาราง STORES ทันที
 
 ### 4. เปิดหน้าเว็บ Streamlit
 ```powershell
