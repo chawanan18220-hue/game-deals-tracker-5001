@@ -48,9 +48,7 @@ GamerPower API-ใช้งานได้ฟรีสำหรับดึง�
 Frankfurter API-เป็นบริการ API อัตราแลกเปลี่ยนฟรีที่เปิดให้ใช้งาน
 
 ### 2. ทดสอบเชื่อมต่อ NoSQL (MongoDB Atlas)
-```powershell
-& "D:\5001 project\.venv\Scripts\python.exe" "D:\5001 project\scripts\test_mongodb.py"
-```
+เป็นฐานข้อมูลหลักฝั่ง NoSQL ของระบบ ทำงานคู่กับ Snowflake (SQL) และข้อมูลจาก Public APIs (เช่น ข้อมูลร้านค้าเกมที่เห็นในตารางก่อนหน้านี้) เพื่อรองรับข้อมูลที่โครงสร้างไม่คงที่หรือมาจากหลายแหล่ง
 
 ### 3. ทดสอบเชื่อมต่อและสร้าง 5 ตาราง SQL (Snowflake)
 ```powershell
