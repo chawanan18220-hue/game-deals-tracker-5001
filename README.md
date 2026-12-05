@@ -104,7 +104,7 @@ erDiagram
 
 ---
 ## การออกแบบฐานข้อมูล NoSQL (MongoDB Atlas: `game_deals_db` — 3 Collections)
-### 4.1 `deals` (ดีลเกมลดราคา + ประวัติราคาย้อนหลัง)
+###  `deals` (ดีลเกมลดราคา + ประวัติราคาย้อนหลัง)
 - **Unique Filter Key สำหรับ Upsert:** `{"deal_id": "..."}`
 - **หมายเหตุ:** แปลงตัวเลขที่ CheapShark ส่งมาเป็น String ให้เป็น Number (`parseNumber`) ก่อนบันทึก
 
@@ -130,7 +130,7 @@ erDiagram
 }
 ```
 
-### 4.2 `giveaways` (เกม PC แจกฟรีประจำวัน)
+###  `giveaways` (เกม PC แจกฟรีประจำวัน)
 - **Unique Filter Key สำหรับ Upsert:** `{"giveaway_id": 525}`
 
 ```json
@@ -149,7 +149,7 @@ erDiagram
 }
 ```
 
-### 4.3 `automation_logs` (บันทึกการทำงานของ Make.com แต่ละรอบ)
+###  `automation_logs` (บันทึกการทำงานของ Make.com แต่ละรอบ)
 ```json
 {
   "scenario": "daily_sync",
@@ -158,24 +158,6 @@ erDiagram
   "ran_at": "2026-11-29T08:00:00Z"
 }
 ```
-
----
-### 2. ทดสอบเชื่อมต่อ NoSQL (MongoDB Atlas)
-เป็นฐานข้อมูลหลักฝั่ง NoSQL ของระบบ ทำงานคู่กับ Snowflake (SQL) และข้อมูลจาก Public APIs (เช่น ข้อมูลร้านค้าเกมที่เห็นในตารางก่อนหน้านี้) เพื่อรองรับข้อมูลที่โครงสร้างไม่คงที่หรือมาจากหลายแหล่ง
-
-### 3. ทดสอบเชื่อมต่อและสร้าง 5 ตาราง SQL (Snowflake)
-เป็นการสร้างสคริปต์ SQL สำหรับสร้างโครงสร้างฐานข้อมูล (Database Schema) บน Snowflake โดยส่วนนี้คือฝั่ง Structured Data (SQL) ที่ทำหน้าที่เก็บข้อมูลหลักที่มีความสัมพันธ์กันชัดเจน (Relational Database) เพื่อใช้ร่วมกับฝั่ง MongoDB (NoSQL) และหน้าเว็บ Streamlit โดยแบ่งการทำงานออกเป็น 3 ส่วนหลักได้เเก่
-1. การตั้งค่าฐานข้อมูลเริ่มต้น
-สร้าง Database ชื่อ GAME_DEALS_DB และ Schema ชื่อ PUBLIC (หากยังไม่มี) แล้วเลือกใช้งานเป็นพื้นที่หลักในการเก็บตารางทั้งหมด
-2. โครงสร้างตารางทั้ง 5 ตาราง (Data Model)แต่ละตารางถูกออกแบบให้เชื่อมโยงกันด้วย Primary Key (PK) และ Foreign Key (FK)
-3. การใส่ข้อมูลตั้งต้น (Data Seeding)
-คำสั่ง MERGE INTO STORES ด้านล่างสุด เป็นการนำเข้ารายชื่อร้านค้าเกมยอดนิยม 9 ร้านค้าตามรหัสอ้างอิงของ CheapShark API (เช่น Steam, GOG, Epic Games Store, Humble Store) เข้าไปในตาราง STORES ทันที
-
-### 4. เปิดหน้าเว็บ Streamlit
-```powershell
-cd "D:\5001 project"& "D:\5001 project\.venv\Scripts\streamlit.exe" run "D:\5001 project\app.py"
-```
-
 ---
 
 ## เอกสารอ้างอิงภายในโปรเจค
