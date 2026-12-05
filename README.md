@@ -104,7 +104,62 @@ erDiagram
 
 ---
 ## การออกแบบฐานข้อมูล NoSQL (MongoDB Atlas: `game_deals_db` — 3 Collections)
+### 4.1 `deals` (ดีลเกมลดราคา + ประวัติราคาย้อนหลัง)
+- **Unique Filter Key สำหรับ Upsert:** `{"deal_id": "..."}`
+- **หมายเหตุ:** แปลงตัวเลขที่ CheapShark ส่งมาเป็น String ให้เป็น Number (`parseNumber`) ก่อนบันทึก
 
+```json
+{
+  "deal_id": "8Qubu0dkEUuvUGaDYbxXIgPXpf1E7CVy6IIzQTsvlfI%3D",
+  "game_id": "144875",
+  "title": "Holy Potatoes! A Weapon Shop?!",
+  "store_id": "1",
+  "sale_price_usd": 0.99,
+  "normal_price_usd": 9.99,
+  "savings_pct": 90.09,
+  "deal_rating": 9.3,
+  "metacritic_score": 75,
+  "steam_rating_text": "Very Positive",
+  "steam_rating_percent": 82,
+  "thumb": "https://cdn.cloudflare.steamstatic.com/steam/apps/505050/capsule_sm_120.jpg",
+  "deal_url": "https://www.cheapshark.com/redirect?dealID=8Qubu0dkEUuvUGaDYbxXIgPXpf1E7CVy6IIzQTsvlfI%3D",
+  "price_history": [
+    { "date": "2026-11-29", "price_usd": 0.99, "savings_pct": 90.09 }
+  ],
+  "updated_at": "2026-11-29T08:00:00Z"
+}
+```
+
+### 4.2 `giveaways` (เกม PC แจกฟรีประจำวัน)
+- **Unique Filter Key สำหรับ Upsert:** `{"giveaway_id": 525}`
+
+```json
+{
+  "giveaway_id": 525,
+  "title": "Example PC Game Giveaway",
+  "description": "Get this PC game for free for a limited time.",
+  "worth_usd": "$19.99",
+  "platforms": "PC, Epic Games Store",
+  "status": "Active",
+  "end_date": "2026-12-05 23:59:59",
+  "thumbnail": "https://www.gamerpower.com/offers/1/525/thumbnail.jpg",
+  "claim_url": "https://www.gamerpower.com/open/example",
+  "users_claimed": 1420,
+  "updated_at": "2026-11-29T08:00:00Z"
+}
+```
+
+### 4.3 `automation_logs` (บันทึกการทำงานของ Make.com แต่ละรอบ)
+```json
+{
+  "scenario": "daily_sync",
+  "status": "success",
+  "fx_rate_thb": 33.93,
+  "ran_at": "2026-11-29T08:00:00Z"
+}
+```
+
+---
 ### 2. ทดสอบเชื่อมต่อ NoSQL (MongoDB Atlas)
 เป็นฐานข้อมูลหลักฝั่ง NoSQL ของระบบ ทำงานคู่กับ Snowflake (SQL) และข้อมูลจาก Public APIs (เช่น ข้อมูลร้านค้าเกมที่เห็นในตารางก่อนหน้านี้) เพื่อรองรับข้อมูลที่โครงสร้างไม่คงที่หรือมาจากหลายแหล่ง
 
