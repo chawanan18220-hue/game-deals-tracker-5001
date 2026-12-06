@@ -1,8 +1,8 @@
 # แผนแม่บท Final Project: PC Game Deals, Free Giveaways & Wishlist Alert Tracker
 
 > **รายละเอียดโจทย์ Final Project:**
-> - **ข้อกำหนดทางเทคนิค (ครบทั้ง 4 ข้อและตรงกับเนื้อหาที่เรียนในวิชา):**
->   1. **Streamlit (User Interface)** — Web App 4 หน้า พร้อมกราฟและฟอร์มโต้ตอบ
+> - **ข้อกำหนดทางเทคนิค
+>   1. **Streamlit (User Interface)** 
 >   2. **Automation (Workflow/Task Execution)** — **Make.com**
 >   3. **SQL Database** — **Snowflake** 
 >   4. **NoSQL Database** — **MongoDB Atlas**
