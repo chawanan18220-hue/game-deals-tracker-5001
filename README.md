@@ -41,6 +41,11 @@ Deal Alert! มีความสามารถในการแปลงร�
 <img width="1376" height="768" alt="Image (3)" src="https://github.com/user-attachments/assets/c903a8c7-331e-437a-b08c-3a2cfcb50bc9" />
 
 ---
+<img width="1376" height="768" alt="Image (4)" src="https://github.com/user-attachments/assets/b6e94036-78ba-482a-8b51-bda68a17fb58" />
+<img width="1376" height="768" alt="Image (5)" src="https://github.com/user-attachments/assets/96a4a0ec-a31b-4bbb-9d92-1c40cb859a5f" />
+
+---
+
 ### เหตุผลในการใช้ทั้ง SQL (Snowflake) และ NoSQL (MongoDB) ร่วมกัน
 
 | ฐานข้อมูล | เก็บข้อมูลส่วนไหน | เหตุผลทางสถาปัตยกรรม |
