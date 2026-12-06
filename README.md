@@ -16,7 +16,7 @@ Deal Alert! มีความสามารถในการแปลงร�
 ---
 
 
-<img width="1536" height="1024" alt="Image (2)" src="https://github.com/user-attachments/assets/a2afd677-0bf9-4cb0-9801-911124a204ba" />
+
 
 ---
 # DEAL Shock!!! เกมดีที่ลดราคามากมาย 
@@ -35,6 +35,10 @@ Deal Alert! มีความสามารถในการแปลงร�
 ---
 # ระบบตั้งราคาเพื่อไม่ให้พลาดราคาที่เราพอใจที่สุด
 <img width="1567" height="777" alt="image" src="https://github.com/user-attachments/assets/cb5a0bf7-bb98-49ed-8efa-354aa5785d08" />
+
+---
+
+<img width="1536" height="1024" alt="Image (2)" src="https://github.com/user-attachments/assets/a2afd677-0bf9-4cb0-9801-911124a204ba" />
 
 ---
 ### เหตุผลในการใช้ทั้ง SQL (Snowflake) และ NoSQL (MongoDB) ร่วมกัน
