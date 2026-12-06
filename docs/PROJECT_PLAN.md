@@ -1,12 +1,10 @@
 # แผนแม่บท Final Project: PC Game Deals, Free Giveaways & Wishlist Alert Tracker
 
 > **รายละเอียดโจทย์ Final Project:**
-> - **กำหนดส่งและวันนำเสนอ:** 6 ธันวาคม 2026 เวลา 18:00 น. (30 คะแนน)
-> - **ขนาดกลุ่ม:** 3–4 คน
 > - **ข้อกำหนดทางเทคนิค (ครบทั้ง 4 ข้อและตรงกับเนื้อหาที่เรียนในวิชา):**
->   1. **Streamlit (User Interface)** — Web App 4 หน้า พร้อมกราฟและฟอร์มโต้ตอบ (Week 9–10)
->   2. **Automation (Workflow/Task Execution)** — **Make.com** (3 Scenarios)
->   3. **SQL Database** — **Snowflake** (5 ตารางสัมพันธ์) (Week 10)
+>   1. **Streamlit (User Interface)** — Web App 4 หน้า พร้อมกราฟและฟอร์มโต้ตอบ
+>   2. **Automation (Workflow/Task Execution)** — **Make.com**
+>   3. **SQL Database** — **Snowflake** (5 ตารางสัมพันธ์)
 >   4. **NoSQL Database** — **MongoDB Atlas** (3 Collections เก็บ Document & Nested Array) (Week 11–12)
 
 ---
