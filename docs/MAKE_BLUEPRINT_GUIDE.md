@@ -4,7 +4,7 @@
 
 ---
 
-## Scenario 1: Daily Deals, Giveaways & FX Sync (ทำวันที่ 30 พ.ย.)
+## Scenario 1: Daily Deals, Giveaways & FX Sync
 
 **เป้าหมาย:** ดึงข้อมูลประจำวันจาก 3 Public APIs ลงทั้ง **Snowflake (`FX_RATES`)** และ **MongoDB (`deals`, `giveaways`, `automation_logs`)** ใน Flow เดียวกัน
 
@@ -128,7 +128,7 @@ WHEN NOT MATCHED THEN
 
 ---
 
-## Scenario 2: Wishlist Price Drop Checker (ทำวันที่ 1 ธ.ค.)
+## Scenario 2: Wishlist Price Drop Checker
 
 **เป้าหมาย:** ดึงเงื่อนไข Wishlist จาก **Snowflake (`WISHLIST_ALERTS` JOIN `USERS`)** → ค้นหาราคาล่าสุดจาก CheapShark → ถ้าต่ำกว่าเป้า ส่ง Email/Discord → บันทึกลง **Snowflake (`ALERT_HISTORY` + `WISHLIST_ALERTS`)**
 
@@ -167,23 +167,3 @@ WHEN NOT MATCHED THEN
        LAST_NOTIFIED_AT = CURRENT_TIMESTAMP()
    WHERE ALERT_ID = {{2.ALERT_ID}};
    ```
-
----
-
-## Scenario 3: On-Demand Webhook Trigger จาก Streamlit (ทำวันที่ 1 ธ.ค.)
-
-**เป้าหมาย:** รับคำสั่ง JSON จากปุ่มกดในหน้าเว็บ Streamlit (`MAKE_WEBHOOK_URL`) แล้วทำงานตาม `action`
-
-### ลำดับ Modules
-1. **Webhooks — Custom webhook:** คัดลอก URL ไปใส่ใน `.env` (`MAKE_WEBHOOK_URL=...`)
-2. **Router** แยกตามค่า `action`:
-   - **Route 1 (`action == "send_digest"`):**
-     1. **MongoDB — Find Documents** (`deals`, Sort `savings_pct` DESC, Limit `5`)
-     2. **Snowflake — Execute a SQL query:** `SELECT USD_TO_THB FROM GAME_DEALS_DB.PUBLIC.FX_RATES ORDER BY RATE_DATE DESC LIMIT 1;`
-     3. **Tools — Text Aggregator:** รวม Top 5 ดีลพร้อมราคา USD และบาท
-     4. **Gmail / Discord:** ส่งสรุปไปยัง `{{webhook.recipient_email}}`
-     5. **Webhooks — Webhook response:** Status `200`, Body `{"status": "ok", "message": "Digest sent"}`
-   - **Route 2 (`action == "check_wishlist"`):**
-     - รัน Logic เดียวกับ Scenario 2 เพื่อเช็ค Wishlist สดจากหน้าเว็บ แล้วตอบ Webhook Response `200`
-   - **Route 3 (`action == "ping"`):**
-     - **Webhooks — Webhook response:** Status `200`, Body `{"status": "ok", "message": "Make.com Webhook connected!"}`
