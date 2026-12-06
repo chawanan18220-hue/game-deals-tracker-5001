@@ -1,4 +1,4 @@
-# คู่มือปฏิบัติงานขั้นตอนที่ 1 (Day 1 Setup Guide: MongoDB + Snowflake + Make.com)
+# คู่มือปฏิบัติงาน
 
 เอกสารนี้สรุปขั้นตอนการตั้งค่าระบบพื้นฐานทั้งฝั่ง **NoSQL (MongoDB Atlas)**, **SQL (Snowflake)** และ **Automation (Make.com)** ให้พร้อมใช้งานภายในวันแรก
 
@@ -14,9 +14,7 @@
 
 ---
 
-## ส่วนที่ B: ตั้งค่า SQL — Snowflake (ตรงกับเนื้อหา Week 10)
-
-> หากบัญชี Snowflake จาก Week 10 ยังใช้งานได้อยู่ สามารถใช้ต่อได้ทันที (หรือให้เพื่อนในกลุ่มสมัคร Free Trial 30 วันใหม่ได้โดยไม่ต้องใช้บัตรเครดิต)
+## ส่วนที่ B: ตั้งค่า SQL — Snowflake
 
 1. เข้าสู่หน้าเว็บ **Snowflake (Snowsight)** ที่ [https://app.snowflake.com](https://app.snowflake.com)
 2. **หาค่า Account Identifier (`SNOWFLAKE_ACCOUNT`):**
