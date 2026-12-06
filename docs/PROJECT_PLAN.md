@@ -4,8 +4,8 @@
 > - **ข้อกำหนดทางเทคนิค (ครบทั้ง 4 ข้อและตรงกับเนื้อหาที่เรียนในวิชา):**
 >   1. **Streamlit (User Interface)** — Web App 4 หน้า พร้อมกราฟและฟอร์มโต้ตอบ
 >   2. **Automation (Workflow/Task Execution)** — **Make.com**
->   3. **SQL Database** — **Snowflake** (5 ตารางสัมพันธ์)
->   4. **NoSQL Database** — **MongoDB Atlas** (3 Collections เก็บ Document & Nested Array) (Week 11–12)
+>   3. **SQL Database** — **Snowflake** 
+>   4. **NoSQL Database** — **MongoDB Atlas**
 
 ---
 
@@ -172,41 +172,3 @@ erDiagram
 ```
 
 ---
-
-## 5. การแบ่งงานสำหรับกลุ่ม 3–4 คน
-
-| บทบาท | หน้าที่รับผิดชอบหลัก | ผลงานที่รับผิดชอบ |
-| :--- | :--- | :--- |
-| **คนที่ 1: Database Lead (SQL + NoSQL)** | ตั้งค่า MongoDB Atlas + Snowflake (`GAME_DEALS_DB`), รัน `sql/schema.sql`, ดูแล `utils/db.py` และ `utils/db_sql.py` | ฐานข้อมูลทั้ง 2 ระบบพร้อมใช้ + ER Diagram & Document Schema |
-| **คนที่ 2: Automation Lead (Make.com)** | ต่อและทดสอบ Make.com ทั้ง 3 Scenarios ให้คุยกับ Public APIs, Snowflake และ MongoDB | Make.com Scenarios ที่รันผ่าน + แจ้งเตือน Email/Discord เด้งจริง |
-| **คนที่ 3: Frontend & Analytics (Streamlit)** | พัฒนา UI 4 หน้า (`app.py`, `1_Free_Giveaways.py`, `2_Market_Analytics.py`, `3_Wishlist_Alerts.py`) และกราฟ Plotly | เว็บแอปที่ดึง/ผสานข้อมูลจากทั้ง 2 ฐานข้อมูลได้ลื่นไหล |
-| **คนที่ 4: Integration, Deploy & Slides** *(ถ้ามี 3 คนให้แบ่งช่วยกัน)* | ทดสอบ End-to-End, Deploy ขึ้น Streamlit Community Cloud, ทำสไลด์พรีเซนต์ + ซ้อม Live Demo | ลิงก์แอปออนไลน์ + สไลด์พรีเซนต์ 3–5 นาที |
-
----
-
-## 6. แผนการทำงานตามปฏิทินจริง (29 พ.ย. – 6 ธ.ค. 18:00 น.)
-
-| วันที่ | เป้าหมายหลัก | งานที่ต้องทำ | เกณฑ์ผ่าน (Definition of Done) |
-| :---: | :--- | :--- | :--- |
-| **29 พ.ย. (วันที่ 1)** | **Setup ฐานข้อมูล SQL + NoSQL** | ตั้งค่า MongoDB Atlas (`0.0.0.0/0`) + Snowflake (รัน `sql/schema.sql`) + สมัคร Make.com และต่อทั้ง 2 DB | - `test_apis.py` ผ่าน 4/4<br>- `test_mongodb.py` ผ่าน `PING: OK`<br>- `test_sql.py` เห็นครบ 5 ตารางใน Snowflake |
-| **30 พ.ย. (วันที่ 2)** | **Make.com Scenario 1 (Daily Sync)** | สร้าง Scenario ดึง Frankfurter ลง Snowflake `FX_RATES`, CheapShark 25 ดีล ลง MongoDB `deals`, GamerPower <= 10 เกมฟรี ลง MongoDB `giveaways`, และ Log ลง `automation_logs` | - รันซ้ำไม่เบิ้ล<br>- ข้อมูลเข้าครบทั้ง Snowflake และ MongoDB<br>- เปิด Schedule วันละ 1 ครั้งทันที |
-| **1 ธ.ค. (วันที่ 3)** | **Make.com Scenario 2 & 3 (Alerts & Webhook)** | เพิ่ม User + Wishlist ทดสอบใน Snowflake → สร้าง Scenario 2 (อ่าน SQL JOIN → เช็ค API → ส่งเมล → บันทึก `ALERT_HISTORY`) + สร้าง Scenario 3 Custom Webhook | - ได้รับอีเมล/Discord แจ้งเตือนจริง<br>- `ALERT_HISTORY` ใน Snowflake มี Log ขึ้น<br>- Webhook ตอบ `200 OK` |
-| **2 ธ.ค. (วันที่ 4)** | **Streamlit UI ส่วนแสดงผลหลัก** | พัฒนา `app.py` (Hot Deals ผสานข้อมูล `deals` จาก MongoDB + `STORES`/`FX_RATES` จาก Snowflake) และ `pages/1_Free_Giveaways.py` | - เปิดเว็บเห็นดีลและเกมแจกฟรีครบ กรองร้านและงบเงินบาทได้ |
-| **3 ธ.ค. (วันที่ 5)** | **Streamlit UI ส่วนกราฟ + CRUD + Webhook** | พัฒนา `pages/2_Market_Analytics.py` (Plotly Bar, Scatter, Price History) และ `pages/3_Wishlist_Alerts.py` (จัดการ User/Wishlist ใน Snowflake + ดู `ALERT_HISTORY` + ปุ่มยิง Make.com) | - เพิ่ม/ลบ User และ Wishlist ลง Snowflake จากหน้าเว็บได้<br>- กดปุ่มแล้ว Make.com ทำงานจริง |
-| **4 ธ.ค. (วันที่ 6)** | **ทดสอบ End-to-End & Deploy** | จัดการ Edge Case (รูปเสีย/ค่า Null/Empty state), ตรวจ `.gitignore`, Deploy ขึ้น **Streamlit Community Cloud** พร้อมใส่ Secrets ทั้ง `MONGO_URI`, `SNOWFLAKE_*`, `MAKE_WEBHOOK_URL` | - เปิดใช้งานผ่านลิงก์เว็บออนไลน์ได้จริงจากเครื่องอื่น |
-| **5 ธ.ค. (วันที่ 7)** | **ทำสไลด์ & ซ้อมเดโม** | เช็ค `price_history` สะสมหลายวัน, แคปภาพ Make.com + Snowflake Worksheet + MongoDB Atlas ใส่สไลด์, ซ้อมเดโม 3–5 นาที | - สไลด์ครบทั้ง 4 ข้อตามโจทย์ และซ้อมพูดลื่นไหล |
-| **6 ธ.ค. (วันส่งงาน)** | **ตรวจความเรียบร้อย & พรีเซนต์** | ตรวจความพร้อมก่อน 18:00 น., ทดสอบแจ้งเตือนสดหน้าห้อง, ส่งลิงก์/โค้ด/สไลด์ | - ส่งมอบงานก่อนกำหนด 18:00 น. เรียบร้อย |
-
----
-
-## 7. สคริปต์พรีเซนต์และ Live Demo (3–5 นาที)
-
-1. **เกริ่นนำและสถาปัตยกรรม (30 วิ):** อธิบายโจทย์ปัญหาและเหตุผลที่ใช้ **Snowflake (SQL) + MongoDB (NoSQL)** แบ่งหน้าที่กัน
-2. **เบื้องหลัง Make.com + 2 ฐานข้อมูล (1 นาที):**
-   - เปิด Make.com โชว์ Scenario 1 ที่ส่งค่าเงินลง **Snowflake (`FX_RATES`)** และส่งดีลเกมลง **MongoDB (`deals` พร้อม `price_history[]`)**
-   - เปิด **Snowflake (Snowsight)** และ **MongoDB Atlas** ให้ดูข้อมูลจริงคู่กัน
-3. **หน้าเว็บ Streamlit (1.5 นาที):** โชว์หน้า Hot Deals ที่เอาข้อมูลจากทั้ง 2 ฐานข้อมูลมารวมกัน (กรองงบไม่เกิน 300 บาท คะแนน Steam 80%+), หน้าเกมแจกฟรี และหน้ากราฟ Plotly
-4. **Live End-to-End Automation (1 นาที — ไคลแม็กซ์):**
-   - เข้าหน้า Wishlist → เพิ่มรายการติดตามเกมที่ลดราคาอยู่จริง (บันทึกลง **Snowflake `WISHLIST_ALERTS`**)
-   - กดปุ่ม **"เช็ค Wishlist และส่งแจ้งเตือนตอนนี้"** (ยิง Webhook ไป Make.com)
-   - เปิดกล่องอีเมล/Discord ให้ดูแจ้งเตือนที่เด้งสดๆ + รีเฟรชหน้าเว็บโชว์ Log ที่ถูกบันทึกลง **Snowflake `ALERT_HISTORY`** ทันที!
